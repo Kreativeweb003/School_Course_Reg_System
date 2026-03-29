@@ -10,6 +10,17 @@
         <h2>My Selected Courses</h2>
     </div>
 
+    <!-- Messages -->
+    {% if messages %}
+    <div class="messages">
+        {% for message in messages %}
+            <div class="message {{ message.tags }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
     {% if first_semester_courses or second_semester_courses %}
 
         <!-- FIRST SEMESTER -->
@@ -102,7 +113,7 @@
 
         <!-- REGISTER BUTTON -->
         <div class="register-section">
-            <form method="POST" action="{% url 'register_courses' %}">
+            <form method="POST" action="{% url 'register' %}">
                 {% csrf_token %}
                 <button type="submit" class="register-btn">
                     Register Courses

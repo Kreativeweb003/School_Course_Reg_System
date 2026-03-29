@@ -387,15 +387,7 @@ input:focus {
     box-shadow: 0 4px 10px rgba(239, 68, 68, 0.3);
 }
 
-.added-badge {
-    background: #dcfce7;
-    color: #166534;
-    padding: 6px 12px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: 600;
-    display: inline-block;
-}
+
 
 .register-section {
     margin-top: 30px;

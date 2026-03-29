@@ -11,6 +11,17 @@
         <h2>Welcome, {{ student.user.get_full_name }}</h2>
     </div>
 
+    <!-- Messages -->
+    {% if messages %}
+    <div class="messages">
+        {% for message in messages %}
+            <div class="message {{ message.tags }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
     <!-- Info Cards -->
     <div class="info-grid">
         <div class="info-card">
@@ -61,16 +72,11 @@
                         </span>
                     </td>
                     <td style="text-align: center;">
-                        {% if course.id in registered_course_ids %}
-                            <span class="added-badge" id="course-{{ course.id }}">
-                                ✓ Added
-                            </span>
-                        {% else %}
-                            <form method="POST" action="{% url 'add_course' course.id %}">
-                                {% csrf_token %}
-                                <button type="submit" class="add-btn">+ Add</button>
-                            </form>
-                        {% endif %}
+                        <!-- ALWAYS show Add button -->
+                        <form method="POST" action="{% url 'add_course' course.id %}">
+                            {% csrf_token %}
+                            <button type="submit" class="add-btn">+ Add</button>
+                        </form>
                     </td>
                 </tr>
                 {% endfor %}
@@ -84,6 +90,4 @@
 
 </div>
 
-
-</script>
 {% endblock %}
