@@ -1,0 +1,89 @@
+{% extends 'Dashboard/base.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-container">
+
+    <!-- Welcome Section -->
+    <div class="welcome-card">
+        <h2>Welcome, {{ student.user.get_full_name }}</h2>
+    </div>
+
+    <!-- Info Cards -->
+    <div class="info-grid">
+        <div class="info-card">
+            <strong>Matric Number</strong>
+            <span>{{ student.matric_number }}</span>
+        </div>
+
+        <div class="info-card">
+            <strong>Department</strong>
+            <span>{{ student.department.name }}</span>
+        </div>
+
+        <div class="info-card">
+            <strong>Level</strong>
+            <span>{{ student.level }}</span>
+        </div>
+    </div>
+
+    <!-- Courses Section -->
+    <div class="section-title">Courses for your Department & Level</div>
+
+    {% if courses %}
+        <table class="course-table">
+            <thead>
+                <tr>
+                    <th>Code</th>
+                    <th>Course Title</th>
+                    <th>Level</th>
+                    <th>Semester</th>
+                    <th>Unit</th>
+                    <th style="text-align: center;">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for course in courses %}
+                <tr>
+                    <td class="course-code">{{ course.code }}</td>
+                    <td>{{ course.name }}</td>
+                    <td>{{ course.level }}</td>
+                    <td>
+                        <span class="semester-badge">
+                            {{ course.get_semester_display }}
+                        </span>
+                    </td>
+                    <td>
+                        <span class="unit-badge">
+                            {{ course.unit }} Units
+                        </span>
+                    </td>
+                    <td style="text-align: center;">
+                        {% if course.id in registered_course_ids %}
+                            <span class="added-badge" id="course-{{ course.id }}">
+                                ✓ Added
+                            </span>
+                        {% else %}
+                            <form method="POST" action="{% url 'add_course' course.id %}">
+                                {% csrf_token %}
+                                <button type="submit" class="add-btn">+ Add</button>
+                            </form>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <div class="empty-state">
+            <p>No courses found for your department and level.</p>
+        </div>
+    {% endif %}
+
+</div>
+
+
+</script>
+{% endblock %}

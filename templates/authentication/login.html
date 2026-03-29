@@ -1,0 +1,61 @@
+{% extends 'authentication/base.html' %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+
+    <div class="auth-card">
+        <h2>Welcome Back</h2>
+        <p class="subtitle">Login with your username or matric number</p>
+
+        <!-- Messages -->
+        {% if messages %}
+            <div class="message-container">
+                {% for message in messages %}
+                    <div class="message {{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <input type="text" name="identifier" placeholder="FullName / Matric Number/Email" required>
+            </div>
+
+            <div class="form-group password-group">
+                <input type="password" id="password" name="password" placeholder="Password" required>
+                <span class="toggle-password" onclick="togglePassword()">Show</span>
+            </div>
+
+            <button type="submit" class="btn-primary">Login</button>
+        </form>
+
+        <p class="auth-footer">
+            Don't have an account? <a href="/register/">Register</a>
+        </p>
+    </div>
+
+</div>
+
+<!-- JS for Show Password -->
+<script>
+function togglePassword() {
+    const passwordInput = document.getElementById("password");
+    const toggleText = document.querySelector(".toggle-password");
+
+    if (passwordInput.type === "password") {
+        passwordInput.type = "text";
+        toggleText.textContent = "Hide";
+    } else {
+        passwordInput.type = "password";
+        toggleText.textContent = "Show";
+    }
+}
+</script>
+
+{% endblock %}

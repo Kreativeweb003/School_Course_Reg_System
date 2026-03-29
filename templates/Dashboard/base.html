@@ -1,0 +1,32 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}School System{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <nav class="navbar">
+  
+      <!-- LEFT: LOGO -->
+      <div class="nav-left">
+          <a href="{% url 'dashboard' %}" class="logo">
+              FEDPOFFA
+          </a>
+      </div>
+  
+      <!-- RIGHT: LINKS -->
+      <div class="nav-right">
+          <a href="{% url 'dashboard' %}" class="nav-link">Dashboard</a>
+          <a href="{% url 'my_courses' %}" class="nav-link">My Courses</a>
+          <a href="{% url 'registered_courses' %}" class="nav-link">Registered Courses</a>
+          <a href="{% url 'logout' %}" class="nav-link">logout</a>
+      </div>
+  
+  </nav>
+
+{% block content %}{% endblock %}
+
+</body>
+</html>

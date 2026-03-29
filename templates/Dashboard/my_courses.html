@@ -1,0 +1,121 @@
+{% extends 'Dashboard/base.html' %}
+
+{% block title %}My Courses{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+
+    <!-- Header -->
+    <div class="welcome-card">
+        <h2>My Selected Courses</h2>
+    </div>
+
+    {% if first_semester_courses or second_semester_courses %}
+
+        <!-- FIRST SEMESTER -->
+        {% if first_semester_courses %}
+            <div class="section-title">
+                First Semester 
+                <span class="unit-badge">{{ first_semester_units }} Units</span>
+            </div>
+
+            <table class="course-table">
+                <thead>
+                    <tr>
+                        <th>Code</th>
+                        <th>Course Title</th>
+                        <th>Unit</th>
+                        <th style="text-align: center;">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in first_semester_courses %}
+                    <tr>
+                        <td class="course-code">{{ item.course.code }}</td>
+                        <td>{{ item.course.name }}</td>
+                        <td>{{ item.course.unit }} Units</td>
+                        <td style="text-align: center;">
+                            <form method="POST" action="{% url 'remove_course' item.course.id %}">
+                                {% csrf_token %}
+                                <button type="submit" class="remove-btn">
+                                    Remove
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+
+                    <!-- Total Row -->
+                    <tr class="total-row">
+                        <td colspan="2"><strong>Total</strong></td>
+                        <td><strong>{{ first_semester_units }} Units</strong></td>
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+        {% endif %}
+
+
+        <!-- SECOND SEMESTER -->
+        {% if second_semester_courses %}
+            <div class="section-title">
+                Second Semester 
+                <span class="unit-badge">{{ second_semester_units }} Units</span>
+            </div>
+
+            <table class="course-table">
+                <thead>
+                    <tr>
+                        <th>Code</th>
+                        <th>Course Title</th>
+                        <th>Unit</th>
+                        <th style="text-align: center;">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in second_semester_courses %}
+                    <tr>
+                        <td class="course-code">{{ item.course.code }}</td>
+                        <td>{{ item.course.name }}</td>
+                        <td>{{ item.course.unit }} Units</td>
+                        <td style="text-align: center;">
+                            <form method="POST" action="{% url 'remove_course' item.course.id %}">
+                                {% csrf_token %}
+                                <button type="submit" class="remove-btn">
+                                    Remove
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+
+                    <!-- Total Row -->
+                    <tr class="total-row">
+                        <td colspan="2"><strong>Total</strong></td>
+                        <td><strong>{{ second_semester_units }} Units</strong></td>
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+        {% endif %}
+
+
+        <!-- REGISTER BUTTON -->
+        <div class="register-section">
+            <form method="POST" action="{% url 'register_courses' %}">
+                {% csrf_token %}
+                <button type="submit" class="register-btn">
+                    Register Courses
+                </button>
+            </form>
+        </div>
+
+    {% else %}
+        <!-- EMPTY STATE -->
+        <div class="empty-state">
+            <p>No courses added yet.</p>
+        </div>
+    {% endif %}
+
+</div>
+{% endblock %}
